@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                 initial-scale=1.0,
+                 viewport-fit=cover">
+
+    <title>
+        Soul Exposure Camera
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+    <div id="app">
+
+        <video id="camera"
+               autoplay
+               playsinline
+               muted>
+        </video>
+
+        <canvas id="trail-canvas"></canvas>
+
+        <canvas id="grain-canvas"></canvas>
+
+        <div id="vignette"></div>
+
+        <div id="countdown">
+            10
+        </div>
+
+        <div id="controls-panel">
+
+            <button id="controls-toggle">
+                CONTROLS
+            </button>
+
+            <div id="controls-content">
+
+                <label>
+                    Soul Visibility
+                    <input id="visibility-slider"
+                           type="range"
+                           min="1"
+                           max="100"
+                           value="50">
+                </label>
+
+               
+                <label>
+                    Contrast
+                    <input id="contrast-slider"
+                           type="range"
+                           min="50"
+                           max="300"
+                           value="120">
+                </label>
+
+                <label>
+                    Brightness
+                    <input id="brightness-slider"
+                           type="range"
+                           min="50"
+                           max="200"
+                           value="100">
+                </label>
+
+                <label>
+                    Film Grain
+                    <input id="grain-slider"
+                           type="range"
+                           min="0"
+                           max="100"
+                           value="25">
+                </label>
+
+                <label>
+                    Vignette
+                    <input id="vignette-slider"
+                           type="range"
+                           min="0"
+                           max="100"
+                           value="75">
+                </label>
+
+            </div>
+
+        </div>
+
+        <div id="button-bar">
+
+            <button id="capture-btn">
+                CAPTURE
+            </button>
+
+            <button id="reset-btn">
+                RESET
+            </button>
+
+            <button id="save-btn">
+                SAVE
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

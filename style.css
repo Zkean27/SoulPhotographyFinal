@@ -1,0 +1,212 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: black;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#app {
+    position: relative;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/*
+====================
+CAMERA
+====================
+*/
+
+#camera,
+#trail-canvas,
+#grain-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#camera {
+    z-index: 1;
+    filter: grayscale(100%) contrast(120%) brightness(100%);
+}
+
+#trail-canvas {
+    z-index: 2;
+    pointer-events: none;
+}
+
+#grain-canvas {
+    z-index: 3;
+    opacity: .12;
+    pointer-events: none;
+}
+
+/*
+====================
+VIGNETTE
+====================
+*/
+
+#vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: radial-gradient( circle, rgba(0,0,0,0) 45%, rgba(0,0,0,.8) 100% );
+}
+
+/*
+====================
+COUNTDOWN
+====================
+*/
+
+#countdown {
+    position: absolute;
+    left: 50%;
+    bottom: 170px;
+    transform: translateX(-50%);
+    z-index: 20;
+    color: white;
+    font-size: 4rem;
+    font-weight: bold;
+    text-shadow: 0 0 20px white;
+}
+
+/*
+====================
+CONTROLS
+====================
+*/
+
+#controls-panel {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 50;
+}
+
+#controls-toggle {
+    width: 200px;
+    height: 50px;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#controls-content {
+    display: none;
+    width: 220px;
+    margin-top: 8px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(0,0,0,.85);
+    backdrop-filter: blur(10px);
+}
+
+    #controls-content label {
+        display: flex;
+        flex-direction: column;
+        color: white;
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    #controls-content input {
+        width: 100%;
+        margin-top: 4px;
+    }
+
+/*
+====================
+BUTTONS
+====================
+*/
+
+#button-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 25px;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+    #button-bar button {
+        width: 120px;
+        height: 55px;
+        border: none;
+        border-radius: 12px;
+        background: white;
+        color: black;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+/*
+====================
+MOBILE
+====================
+*/
+
+@media (max-width:600px) {
+
+    #countdown {
+        font-size: 3rem;
+        bottom: 150px;
+    }
+
+    #button-bar {
+        bottom: 35px;
+    }
+
+        #button-bar button {
+            width: 100px;
+            height: 50px;
+        }
+
+    #controls-toggle {
+        width: 180px;
+    }
+
+    #controls-content {
+        width: 200px;
+    }
+}
+#button-bar button,
+#controls-toggle {
+    transition: transform 0.1s ease, background 0.1s ease, box-shadow 0.1s ease;
+}
+
+    #button-bar button:active,
+    #controls-toggle:active {
+        transform: scale(0.95);
+        background: #d9d9d9;
+    }
+
+.button-flash {
+    background: #e8e8e8 !important;
+    transform: scale(0.92);
+    box-shadow: 0 0 10px rgba(255,255,255,.4), 0 0 25px rgba(255,255,255,.2);
+}
